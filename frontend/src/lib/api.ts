@@ -1,0 +1,91 @@
+const API_BASE = import.meta.env.VITE_API_URL ?? '';
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  company_name: string;
+  avatar_url: string | null;
+  created_at?: string;
+}
+
+interface AuthResponse {
+  message: string;
+  user: User;
+  token: string;
+}
+
+interface ApiError {
+  error: string;
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const token = getToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(options.headers as Record<string, string> | undefined),
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers,
+    credentials: 'include',
+  });
+
+  const data = (await response.json()) as T & ApiError;
+
+  if (!response.ok) {
+    throw new Error(data.error || 'Error en la solicitud');
+  }
+
+  return data;
+}
+
+export const authApi = {
+  register(payload: {
+    email: string;
+    password: string;
+    name: string;
+    company_name: string;
+  }) {
+    return request<AuthResponse>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  login(payload: { email: string; password: string }) {
+    return request<AuthResponse>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  logout() {
+    return request<{ message: string }>('/auth/logout', {
+      method: 'POST',
+    });
+  },
+
+  me() {
+    return request<{ user: User }>('/auth/me');
+  },
+};
+
+export const TOKEN_KEY = 'cogniflow_token';
+
+export function saveToken(token: string) {
+  localStorage.setItem(TOKEN_KEY, token);
+}
+
+export function clearToken() {
+  localStorage.removeItem(TOKEN_KEY);
+}
+
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}

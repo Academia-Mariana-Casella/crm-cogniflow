@@ -1,0 +1,63 @@
+# Dependencias
+node_modules/
+
+# Builds y artefactos
+dist/
+dist-ssr/
+build/
+out/
+*.tsbuildinfo
+
+# Variables de entorno (nunca subir secretos)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Cache de herramientas
+.vite/
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+.nyc_output/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores / IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Docker / bases de datos locales
+postgres-data/
+*.pgdata
+
+# Temporales
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Certificados y claves (por si acaso)
+*.pem
+*.key
+*.p12
+*.pfx
