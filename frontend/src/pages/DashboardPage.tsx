@@ -1,20 +1,10 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useAuth } from '@/context/AuthContext';
-import { leadsApi } from '@/lib/api';
+import { useDashboard } from '@/hooks/useDashboard';
 
 export function DashboardPage() {
-  const { user, logout } = useAuth();
-  const [leadCount, setLeadCount] = useState<number | null>(null);
-
-  useEffect(() => {
-    leadsApi
-      .list()
-      .then(({ leads }) => setLeadCount(leads.length))
-      .catch(() => setLeadCount(null));
-  }, []);
+  const { user, logout, leadCount } = useDashboard();
 
   return (
     <div className="min-h-screen bg-background">

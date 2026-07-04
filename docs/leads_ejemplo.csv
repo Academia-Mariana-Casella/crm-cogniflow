@@ -1,0 +1,52 @@
+name,email,phone,company,chat_history
+Juan Pérez,juan.perez@example.com,+54 11 5555-1234,Acme Corp,Hola quiero mas info del producto|Cuanto cuesta el plan anual?
+María Gómez,maria.gomez@example.com,,Beta SA,
+Carlos Ruiz,carlos.ruiz@example.com,+54 11 4444-9876,Gamma Inc,
+Lucía Fernández,lucia.fernandez@example.com,+54 11 5555-2233,Delta Ltda,Necesito una demo esta semana
+Martín Alvarez,martin.alvarez@example.com,+54 351 555-0011,Acme Corp,
+Sofía Torres,sofia.torres@example.com,,Epsilon SRL,Que integraciones tienen disponibles?|Trabajan con Zapier?
+Diego Romero,diego.romero@example.com,+54 11 5555-4455,Zeta Group,
+Valentina Díaz,valentina.diaz@example.com,+54 261 444-7788,Beta SA,
+Nicolás Sosa,nicolas.sosa@example.com,,Omega Tech,Estoy evaluando opciones para mi equipo de ventas
+Camila Herrera,camila.herrera@example.com,+54 11 5555-6677,Acme Corp,
+Federico Molina,federico.molina@example.com,+54 341 555-3344,Delta Ltda,
+Agustina Suárez,agustina.suarez@example.com,,Gamma Inc,Podrian llamarme manana a la tarde?
+Tomás Castro,tomas.castro@example.com,+54 11 5555-8899,Epsilon SRL,
+Julieta Ortiz,julieta.ortiz@example.com,+54 221 444-5566,Zeta Group,
+Franco Navarro,franco.navarro@example.com,,Omega Tech,
+Camila Rojas,camila.rojas@example.com,+54 11 5555-1122,Acme Corp,Vi el anuncio en LinkedIn|Me interesa el plan empresarial
+Ezequiel Paz,ezequiel.paz@example.com,+54 351 555-9900,Beta SA,
+Milagros Vega,milagros.vega@example.com,,Delta Ltda,
+Ignacio Blanco,ignacio.blanco@example.com,+54 11 5555-3311,Gamma Inc,
+Rocío Medina,rocio.medina@example.com,+54 261 444-2200,Epsilon SRL,
+Santiago Acosta,santiago.acosta@example.com,,Zeta Group,Cuentan con soporte en espanol?
+Antonella Ibarra,antonella.ibarra@example.com,+54 11 5555-7744,Omega Tech,
+Bruno Correa,bruno.correa@example.com,+54 341 555-6655,Acme Corp,
+Florencia Aguirre,florencia.aguirre@example.com,,Beta SA,
+Emiliano Flores,emiliano.flores@example.com,+54 11 5555-4433,Delta Ltda,Necesito factura A|Trabajan con responsable inscripto?
+Guadalupe Peralta,guadalupe.peralta@example.com,+54 221 444-9988,Gamma Inc,
+Matías Cabrera,matias.cabrera@example.com,,Epsilon SRL,
+Abril Sánchez,abril.sanchez@example.com,+54 11 5555-2200,Zeta Group,
+Joaquín Vargas,joaquin.vargas@example.com,+54 351 555-1188,Omega Tech,
+Delfina Luna,delfina.luna@example.com,,Acme Corp,Quiero probar el trial gratuito
+Thiago Silva,thiago.silva@example.com,+54 11 5555-6600,Beta SA,
+Catalina Domínguez,catalina.dominguez@example.com,+54 261 444-3399,Delta Ltda,
+Bautista Campos,bautista.campos@example.com,,Gamma Inc,
+Renata Guzmán,renata.guzman@example.com,+54 11 5555-9977,Epsilon SRL,Cual es el tiempo de implementacion?
+Simón Ledesma,simon.ledesma@example.com,+54 341 555-2277,Zeta Group,
+Isabella Rey,isabella.rey@example.com,,Omega Tech,
+Benjamín Godoy,benjamin.godoy@example.com,+54 11 5555-5588,Acme Corp,
+Mía Sequeira,mia.sequeira@example.com,+54 221 444-6644,Beta SA,
+Lorenzo Farías,lorenzo.farias@example.com,,Delta Ltda,Necesitamos migrar datos de otro CRM
+Victoria Cortez,victoria.cortez@example.com,+54 11 5555-3300,Gamma Inc,
+Dante Villalba,dante.villalba@example.com,+54 351 555-4400,Epsilon SRL,
+Pilar Escobar,pilar.escobar@example.com,,Zeta Group,
+Facundo Quiroga,facundo.quiroga@example.com,+54 11 5555-8811,Omega Tech,Que planes de pago tienen?|Aceptan tarjeta de credito?
+Zoe Maldonado,zoe.maldonado@example.com,+54 261 444-5511,Acme Corp,
+Gael Benítez,gael.benitez@example.com,,Beta SA,
+Luna Escudero,luna.escudero@example.com,+54 11 5555-2299,Delta Ltda,
+Elías Contreras,elias.contreras@example.com,+54 341 555-7733,Gamma Inc,
+Emma Bustos,emma.bustos@example.com,,Epsilon SRL,Me gustaria agendar una reunion
+Máximo Ferreyra,maximo.ferreyra@example.com,+54 11 5555-6611,Zeta Group,
+Olivia Salazar,olivia.salazar@example.com,+54 221 444-8822,Omega Tech,
+Bastián Villagra,bastian.villagra@example.com,,Acme Corp,Interesado en el modulo de reportes

@@ -656,4 +656,3 @@ La mitad de las clases es live coding. Los alumnos van a ver errores, van a ver 
 - Semana 6: Recopila notas de los usuarios (feedback en la app)  
 - Eso se guarda como "human\_notes" en la DB  
 - Es el primer paso hacia un sistema que aprende de sus propios errores
-

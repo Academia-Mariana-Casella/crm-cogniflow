@@ -1,39 +1,13 @@
-import { type FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useAuth } from '@/context/AuthContext';
+import { useLoginForm } from '@/hooks/useLoginForm';
 
 export function LoginPage() {
-  const navigate = useNavigate();
-  const { login } = useAuth();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError('');
-
-    if (!email.trim() || !password) {
-      setError('Email y contraseña son obligatorios');
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      await login(email.trim(), password);
-      navigate('/dashboard');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo iniciar sesión');
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
+  const { email, setEmail, password, setPassword, error, isSubmitting, handleSubmit } =
+    useLoginForm();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 to-indigo-50 px-4">
