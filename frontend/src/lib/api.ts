@@ -19,6 +19,33 @@ interface ApiError {
   error: string;
 }
 
+export interface Lead {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  company: string;
+  chat_history: string[];
+  raw_data: Record<string, unknown>;
+  source: 'manual' | 'csv' | 'api';
+  created_at: string;
+  updated_at: string;
+}
+
+export interface LeadInput {
+  name: string;
+  email: string;
+  phone?: string;
+  company: string;
+  chat_history?: string[];
+}
+
+interface BulkLeadsResponse {
+  message: string;
+  leads: Lead[];
+  skipped: { row: number; errors: string[] }[];
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
@@ -73,6 +100,43 @@ export const authApi = {
 
   me() {
     return request<{ user: User }>('/auth/me');
+  },
+};
+
+export const leadsApi = {
+  list(params?: { company?: string; source?: string }) {
+    const query = new URLSearchParams();
+    if (params?.company) query.set('company', params.company);
+    if (params?.source) query.set('source', params.source);
+    const queryString = query.toString();
+    return request<{ leads: Lead[] }>(`/leads${queryString ? `?${queryString}` : ''}`);
+  },
+
+  create(payload: LeadInput) {
+    return request<{ lead: Lead }>('/leads', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  bulkUpload(csv: string) {
+    return request<BulkLeadsResponse>('/leads/bulk', {
+      method: 'POST',
+      body: JSON.stringify({ csv }),
+    });
+  },
+
+  update(id: string, payload: LeadInput) {
+    return request<{ lead: Lead }>(`/leads/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  remove(id: string) {
+    return request<{ message: string }>(`/leads/${id}`, {
+      method: 'DELETE',
+    });
   },
 };
 

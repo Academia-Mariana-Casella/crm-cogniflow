@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import './passport/config.js';
 import authRoutes from './routes/auth.js';
+import leadsRoutes from './routes/leads.js';
 
 dotenv.config();
 
@@ -21,6 +22,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/auth', authRoutes);
+app.use('/leads', leadsRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

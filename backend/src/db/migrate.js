@@ -6,12 +6,18 @@ import pool from '../config/db.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function migrate() {
-  const migrationPath = path.join(__dirname, 'migrations', '001_create_users.sql');
-  const sql = fs.readFileSync(migrationPath, 'utf8');
+  const migrationsDir = path.join(__dirname, 'migrations');
+  const files = fs
+    .readdirSync(migrationsDir)
+    .filter((file) => file.endsWith('.sql'))
+    .sort();
 
   try {
-    await pool.query(sql);
-    console.log('Migration completed successfully.');
+    for (const file of files) {
+      const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+      await pool.query(sql);
+      console.log(`Migration ${file} completed successfully.`);
+    }
   } catch (error) {
     console.error('Migration failed:', error.message);
     process.exit(1);
