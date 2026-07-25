@@ -34,8 +34,6 @@ app.use((req, res, next) => {
   next();
 });
 
-
-
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
