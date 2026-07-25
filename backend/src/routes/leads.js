@@ -53,14 +53,28 @@ router.get('/', async (req, res) => {
   }
 
   const result = await pool.query(
-    `SELECT id, name, email, phone, company, chat_history, raw_data, source, created_at, updated_at
-     FROM leads
+    `SELECT l.id, l.name, l.email, l.phone, l.company, l.chat_history, l.raw_data, l.source,
+            l.created_at, l.updated_at,
+            c.temperature AS latest_temperature, c.confidence AS latest_confidence, c.reasoning AS latest_reasoning
+     FROM leads l
+     LEFT JOIN LATERAL (
+       SELECT temperature, confidence, reasoning
+       FROM classifications
+       WHERE lead_id = l.id
+       ORDER BY created_at DESC
+       LIMIT 1
+     ) c ON true
      WHERE ${conditions.join(' AND ')}
-     ORDER BY created_at DESC`,
+     ORDER BY l.created_at DESC`,
     values,
   );
 
-  return res.json({ leads: result.rows });
+  const leads = result.rows.map(({ latest_temperature: temperature, latest_confidence: confidence, latest_reasoning: reasoning, ...lead }) => ({
+    ...lead,
+    latest_classification: temperature ? { temperature, confidence, reasoning } : null,
+  }));
+
+  return res.json({ leads });
 });
 
 router.post('/', async (req, res) => {

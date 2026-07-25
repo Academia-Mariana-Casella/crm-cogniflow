@@ -1,10 +1,23 @@
 import { Link } from 'react-router-dom';
+import type { Temperature } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useLeadsPage } from '@/hooks/useLeadsPage';
+
+const TEMPERATURE_LABELS: Record<Temperature, string> = {
+  cold: 'Frío',
+  warm: 'Tibio',
+  hot: 'Caliente',
+};
+
+const TEMPERATURE_STYLES: Record<Temperature, string> = {
+  cold: 'bg-slate-100 text-slate-700',
+  warm: 'bg-orange-100 text-orange-700',
+  hot: 'bg-red-100 text-red-700',
+};
 
 export function LeadsPage() {
   const {
@@ -24,6 +37,7 @@ export function LeadsPage() {
     csvText,
     isUploading,
     fileInputRef,
+    classifyingId,
     resetForm,
     handleSubmit,
     handleEdit,
@@ -31,6 +45,7 @@ export function LeadsPage() {
     handleFileChange,
     handleCsvUpload,
     handleFilterSubmit,
+    handleClassify,
   } = useLeadsPage();
 
   return (
@@ -197,6 +212,7 @@ export function LeadsPage() {
                       <th className="px-3 py-2">Email</th>
                       <th className="px-3 py-2">Teléfono</th>
                       <th className="px-3 py-2">Origen</th>
+                      <th className="px-3 py-2">Temperatura</th>
                       <th className="px-3 py-2">Acciones</th>
                     </tr>
                   </thead>
@@ -209,7 +225,28 @@ export function LeadsPage() {
                         <td className="px-3 py-2">{lead.phone ?? '-'}</td>
                         <td className="px-3 py-2 capitalize">{lead.source}</td>
                         <td className="px-3 py-2">
+                          {lead.latest_classification ? (
+                            <span
+                              className={`rounded-full px-2 py-1 text-xs font-medium ${TEMPERATURE_STYLES[lead.latest_classification.temperature]}`}
+                              title={lead.latest_classification.reasoning}
+                            >
+                              {TEMPERATURE_LABELS[lead.latest_classification.temperature]} (
+                              {Math.round(lead.latest_classification.confidence * 100)}%)
+                            </span>
+                          ) : (
+                            <span className="text-xs text-muted-foreground">Sin clasificar</span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2">
                           <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => void handleClassify(lead.id)}
+                              disabled={classifyingId === lead.id}
+                            >
+                              {classifyingId === lead.id ? 'Clasificando...' : 'Clasificar'}
+                            </Button>
                             <Button size="sm" variant="outline" onClick={() => handleEdit(lead)}>
                               Editar
                             </Button>

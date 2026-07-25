@@ -19,6 +19,14 @@ interface ApiError {
   error: string;
 }
 
+export type Temperature = 'cold' | 'warm' | 'hot';
+
+export interface Classification {
+  temperature: Temperature;
+  confidence: number;
+  reasoning: string;
+}
+
 export interface Lead {
   id: string;
   name: string;
@@ -30,6 +38,7 @@ export interface Lead {
   source: 'manual' | 'csv' | 'api';
   created_at: string;
   updated_at: string;
+  latest_classification: Classification | null;
 }
 
 export interface LeadInput {
@@ -137,6 +146,16 @@ export const leadsApi = {
     return request<{ message: string }>(`/leads/${id}`, {
       method: 'DELETE',
     });
+  },
+
+  classify(leadId: string) {
+    return request<{ classification: Classification & { id: string; lead_id: string; created_at: string } }>(
+      '/classify/single',
+      {
+        method: 'POST',
+        body: JSON.stringify({ lead_id: leadId }),
+      },
+    );
   },
 };
 

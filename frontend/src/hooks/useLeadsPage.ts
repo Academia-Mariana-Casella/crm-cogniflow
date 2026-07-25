@@ -20,6 +20,8 @@ export function useLeadsPage() {
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [classifyingId, setClassifyingId] = useState<string | null>(null);
+
   const loadLeads = useCallback(async (company?: string) => {
     setIsLoading(true);
     try {
@@ -146,6 +148,20 @@ export function useLeadsPage() {
     void loadLeads(companyFilter || undefined);
   }
 
+  async function handleClassify(id: string) {
+    setError('');
+    setMessage('');
+    setClassifyingId(id);
+    try {
+      await leadsApi.classify(id);
+      await loadLeads(companyFilter || undefined);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo clasificar el lead');
+    } finally {
+      setClassifyingId(null);
+    }
+  }
+
   return {
     leads,
     isLoading,
@@ -163,6 +179,7 @@ export function useLeadsPage() {
     csvText,
     isUploading,
     fileInputRef,
+    classifyingId,
     resetForm,
     handleSubmit,
     handleEdit,
@@ -170,5 +187,6 @@ export function useLeadsPage() {
     handleFileChange,
     handleCsvUpload,
     handleFilterSubmit,
+    handleClassify,
   };
 }
